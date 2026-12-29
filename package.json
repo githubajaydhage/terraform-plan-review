@@ -1,0 +1,10 @@
+{
+  "name": "terraform-plan-review",
+  "version": "1.0.0",
+  "description": "Shows what a Terraform plan will destroy or expose, before you type yes",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ajay Dhage (https://ajaydhage.pages.dev)",
+  "bin": { "terraform-plan-review": "cli.mjs" },
+  "scripts": { "test": "node --test", "build": "node build.mjs" }
+}
