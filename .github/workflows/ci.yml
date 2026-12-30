@@ -21,6 +21,13 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      - name: Take the picture that shows up next to a shared link
+        continue-on-error: true # a missing picture must not stop the page
+        working-directory: dist
+        run: |
+          python3 -m http.server 8137 > /dev/null 2>&1 &
+          sleep 1
+          timeout 60 google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --virtual-time-budget=4000 --window-size=800,420 --force-device-scale-factor=1.5 --screenshot=share.png http://localhost:8137/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
