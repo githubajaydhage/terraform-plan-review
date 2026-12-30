@@ -1,11 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Terraform plan review</title><meta name="description" content="See what a Terraform plan will destroy or expose, before you type yes. Runs in your browser.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="icon.svg"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
-<body><header class="top"><span>Terraform plan review</span><nav><a href="https://github.com/githubajaydhage/terraform-plan-review">Code</a><a href="https://ajaydhage.pages.dev">Ajay Dhage</a></nav></header>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="arch.css"><script type="module" src="app.mjs"></script><script type="module" src="arch.mjs"></script></head>
+<body><header class="top"><span>Terraform plan review</span><nav><a href="#architecture">How it is built</a><a href="https://github.com/githubajaydhage/terraform-plan-review">Code</a><a href="https://ajaydhage.pages.dev">Ajay Dhage</a></nav></header>
 <main><h1 id="headline" aria-live="polite"></h1>
 <div class="row"><label class="button" for="file">Open your plan</label><input type="file" id="file" accept=".json,application/json" class="hide"><button type="button" class="quiet" id="example">Show the example</button><button type="button" class="quiet" id="copy">Copy for a pull request</button><span id="from"></span></div>
 <p>Make the file with <code>terraform plan -out=plan.out</code> and <code>terraform show -json plan.out &gt; plan.json</code>. You can also drop it anywhere on this page. It is read in your browser and never uploaded, and values that Terraform marks as sensitive are never shown.</p>
 <section id="look"><h2>Look at these first</h2><div class="plate" id="findings"></div></section>
-<section id="everything"><h2>Everything it does</h2><div id="modules"></div></section></main>
+<section id="everything"><h2>Everything it does</h2><div id="modules"></div></section>
+<section id="architecture"></section></main>
 <footer><p>Also runs in a pipeline: <code>terraform show -json plan.out | npx github:githubajaydhage/terraform-plan-review</code></p></footer></body></html>

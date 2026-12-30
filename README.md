@@ -9,6 +9,38 @@ A long Terraform plan hides the one line that matters. This tool reads the plan 
 - Values that Terraform marks as sensitive are never shown, not even in part
 - In the browser the plan never leaves your computer
 
+## Architecture
+
+Terraform writes its plan to a file. The same 90 lines of code read that file on this page and in your pipeline, and put the one line that matters first. On the page you can click through the same map, with the code behind every part: https://githubajaydhage.github.io/terraform-plan-review/#architecture
+
+```mermaid
+flowchart LR
+  secrets["Secret filter"]
+  page["This page"]
+  terraform["Terraform"]
+  plan["The plan as JSON"]
+  review["Review"]
+  command["Command"]
+  rules["Rules"]
+  comment["Pull request"]
+  terraform --> plan
+  plan --> review
+  review --> secrets
+  review --> rules
+  review --> page
+  review --> command
+  command --> comment
+```
+
+**Follow a dangerous plan, step by step**
+
+1. Somebody switches on encryption for an old database. Terraform can only do that by building a new one, and says so somewhere in the middle of a long list.
+2. The review looks at the actions. Delete and create together mean: destroyed and built again, empty.
+3. The rules know which resources hold data. Losing one of them is a reason to stop.
+4. The password of the database is in the plan too. It is dropped, and only "sensitive" is shown.
+5. The finding comes first, with the reason and what to check. The pipeline stops.
+6. The pull request shows it to everybody, before anyone types yes.
+
 ## Use it in a pipeline
 
 ```yaml
